@@ -132,6 +132,11 @@ button {
     visibility: hidden;
 }
 
+.current-game td {
+    background-color: #dceff6;
+    color: #183749;
+}
+
 th {
     font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
     font-size: 45px;

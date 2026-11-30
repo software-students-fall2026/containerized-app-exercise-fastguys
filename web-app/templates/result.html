@@ -6,16 +6,15 @@
 	<div class = "home-frame">
 		<div class = "home-screen">  
             <h1 class="title-header">You are a {{animal}}!</h1>
-            <h2>Your blink count was {{blink_count}}.</h2>
-
+            <h2>{{ blink_count }} blinks · Rank #{{ rank }}</h2>
             <form action="/api/game/start" method="GET">
                 <button type="submit">Play Again</button>
             </form>
 
-            <form action="/api/leaderboard" method="GET">
-                <button type="submit">Leaderboard</button>
+            <form action="{{ url_for('leaderboard') }}" method="GET">
+                <input type="hidden" name="game_id" value="{{ game_id }}">
+                <button type="submit">View leaderboard</button>
             </form>
-            
         </div>
 	</div>
 </div>

@@ -88,8 +88,16 @@ def finish_game(game_id):
         {"game_id": game_id},
         {"$set": {"status": "completed", "animal": animal}},
     )
-    return render_template("result.html", animal=animal, blink_count=blink_count)
-
+    higher_scores = db.games.count_documents(
+        {"status": "completed", "blink_count": {"$gt": blink_count}}
+    )
+    return render_template(
+        "result.html",
+        animal=animal,
+        blink_count=blink_count,
+        rank=higher_scores + 1,
+        game_id=game_id,
+    )
 
 @app.route("/api/leaderboard", methods=["GET"])
 def leaderboard():
@@ -109,7 +117,10 @@ def leaderboard():
             animal_counts[row["_id"]] = row["count"]
 
     return render_template(
-        "leaderboard.html", game_ids=scores, animal_counts=animal_counts
+        "leaderboard.html",
+        game_ids=scores,
+        animal_counts=animal_counts,
+        current_game_id=request.args.get("game_id"),
     )
 
 

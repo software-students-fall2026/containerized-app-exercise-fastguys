@@ -13,8 +13,11 @@
                 </tr>
 
                 {% for game in game_ids %}
-                    <tr>
-                        <td>{{ game.game_id }}</td>
+                    {% set is_current = game.game_id == current_game_id %}
+                    <tr{% if is_current %} class="current-game"{% endif %}>
+                        <td>
+                            {% if is_current %}<strong>Your game</strong>{% else %}{{ game.game_id }}{% endif %}
+                        </td>
                         <td>{{ game.animal }}</td>
                         <td>{{ game.blink_count }}</td>
                     </tr>
