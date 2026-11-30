@@ -1,4 +1,4 @@
-![ML client CI](https://github.com/software-students-fall2026/fastguys-app-exercise/actions/workflows/ml-client.yml/badge.svg)
+![ML client CI](https://github.com/software-students-fall2026/fastguys-app-exercise/actions/workflows/machine-learning-client.yml/badge.svg)
 ![Web app CI](https://github.com/software-students-fall2026/fastguys-app-exercise/actions/workflows/web-app.yml/badge.svg)
 ![Lint-free](https://github.com/software-students-fall2026/fastguys-app-exercise/actions/workflows/lint.yml/badge.svg)
 
