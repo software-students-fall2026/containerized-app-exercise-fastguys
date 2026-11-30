@@ -108,3 +108,40 @@ def test_leaderboard_counts_all_completed_games(client):
     assert "Sloth: 1" in page
     assert "Cheetah: 0" in page
     assert "last-place" not in page
+
+
+@pytest.mark.parametrize(
+    "other_scores, expected_rank, listed",
+    [([], 1, True), ([35, 27], 2, True), ([40] * 10, 11, False)],
+    ids=["first-place", "tied-second", "outside-top-ten"],
+)
+def test_result_rank(client, other_scores, expected_rank, listed):
+    """Rank completed games and highlight the selected entry when it is listed."""
+    games = app_module.db.games
+    for index, score in enumerate(other_scores):
+        games.insert_one(
+            {
+                "game_id": f"other-{index}",
+                "status": "completed",
+                "blink_count": score,
+                "animal": app_module.get_animal(score),
+            }
+        )
+
+    for game_id, score in [("mine", 27), ("unfinished", 50)]:
+        games.insert_one(
+            {"game_id": game_id, "status": "in_progress", "blink_count": score}
+        )
+
+    result = client.get("/api/game/mine/finish")
+    assert result.status_code == 200
+    assert f"27 blinks · Rank #{expected_rank}</h2>" in result.get_data(as_text=True)
+    assert b'name="game_id" value="mine"' in result.data
+
+    board = client.get("/api/leaderboard?game_id=mine")
+    assert board.status_code == 200
+    assert board.data.count(b'class="current-game"') == int(listed)
+    assert board.data.count(b"Your game") == int(listed)
+    if expected_rank == 2:
+        assert b"other-1" in board.data
+    assert b"Your game" not in client.get("/api/leaderboard").data
