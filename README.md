@@ -1,6 +1,6 @@
-![ML client CI](https://github.com/software-students-fall2026/fastguys-app-exercise/actions/workflows/machine-learning-client.yml/badge.svg)
-![Web app CI](https://github.com/software-students-fall2026/fastguys-app-exercise/actions/workflows/web-app.yml/badge.svg)
-![Lint-free](https://github.com/software-students-fall2026/fastguys-app-exercise/actions/workflows/lint.yml/badge.svg)
+![ML client CI](https://github.com/software-students-fall2026/containerized-app-exercise-fastguys/actions/workflows/machine-learning-client.yml/badge.svg)
+![Web app CI](https://github.com/software-students-fall2026/containerized-app-exercise-fastguys/actions/workflows/web-app.yml/badge.svg)
+![Lint-free](https://github.com/software-students-fall2026/containerized-app-exercise-fastguys/actions/workflows/lint.yml/badge.svg)
 
 # Blink Test
 
@@ -21,6 +21,10 @@ A blinking speed game. Press Start and blink as fast as you can for 10 seconds. 
 - [James Li](https://github.com/DyingRavioli)
 - [Pranay Engineer](https://github.com/PranayEng)
 - [Danial Sagimbayev](https://github.com/catw1thtea)
+
+## Task board
+
+Our work is tracked on the team's [GitHub Projects task board](https://github.com/software-students-fall2026/containerized-app-exercise-fastguys/projects).
 
 ## How it works
 
@@ -48,8 +52,8 @@ You need [Docker Desktop](https://www.docker.com/products/docker-desktop/) and a
 1. Get the code:
 
    ```bash
-   git clone https://github.com/software-students-fall2026/fastguys-app-exercise.git
-   cd fastguys-app-exercise
+   git clone https://github.com/software-students-fall2026/containerized-app-exercise-fastguys.git
+   cd containerized-app-exercise-fastguys
    ```
 
 2. Create your settings file from the example:
@@ -118,7 +122,8 @@ pipenv run python detector.py photo.jpg   # try the detector on a photo
 ```bash
 cd web-app
 pipenv install --dev
-pipenv run python -m pytest --cov=.       # tests with coverage
+pipenv run coverage run -m pytest         # run the tests
+pipenv run coverage report                # show coverage
 ```
 
 ### Formatting and linting
