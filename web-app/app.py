@@ -47,7 +47,7 @@ def start_game():
             "created_at": datetime.now(timezone.utc),
         }
     )
-    return render_template("game.html", game_id=game_id)
+    return render_template("game.html", game_id=game_id, score=0)
 
 
 @app.route("/api/game/<game_id>/frame", methods=["POST"])
