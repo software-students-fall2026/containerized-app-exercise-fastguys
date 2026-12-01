@@ -99,6 +99,7 @@ def finish_game(game_id):
         game_id=game_id,
     )
 
+
 @app.route("/api/leaderboard", methods=["GET"])
 def leaderboard():
     """Return the top 10 completed scores."""
