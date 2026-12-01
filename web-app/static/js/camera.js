@@ -6,6 +6,7 @@ let time = 10;
 const leftcountdownDisplay = document.querySelector(".left-countdown");
 const rightcountdownDisplay = document.querySelector(".right-countdown");
 const timeDisplay = document.querySelector(".time")
+const scoreDisplay = document.querySelector(".score");
 
 async function startCam()
 {
@@ -51,19 +52,22 @@ async function startCam()
                 }
             }, 1000);
 
-            setInterval(() => {
-
+            setInterval(async () => {
                 ctx.drawImage(video, 0, 0, vidCanvas.width, vidCanvas.height);
                 const image = vidCanvas.toDataURL("image/jpeg");
             
-                fetch(`/api/game/${gameId}/frame`, {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({image: image})
-                });
+                const response = await fetch(`/api/game/${gameId}/frame`, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({image: image})
+                    });
+
+                const data = await response.json();
+                scoreDisplay.textContent = data.blink_count;
                 console.log("sucessfully fetched")
+
             }, 100);
         }
 
